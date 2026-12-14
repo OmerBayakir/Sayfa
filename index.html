@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EEF2F0">
+<meta name="theme-color" content="#FFFFFF">
 <title>Ömer</title>
 <style>
   /* 1) Renk ve yazı tipi değişkenleri */
   :root{
-    --bg:#EEF2F0; --ink:#14212B; --muted:#4F626E; --line:#C5D2CF; --accent:#1F6F8B;
+    --bg:#FFFFFF; --ink:#E05A00; --muted:#C25000; --line:#C5D2CF; --accent:#E05A00;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     color-scheme:light;
   }
   [data-theme="dark"]{
-    --bg:#0F1A22; --ink:#E7EFF1; --muted:#9BB0BA; --line:#2A3C47; --accent:#6CC4DC;
+    --bg:#0B1F3A; --ink:#FF8C1A; --muted:#FFA94D; --line:#2A3C47; --accent:#FF8C1A;
     color-scheme:dark;
   }
 
@@ -197,7 +197,7 @@
   /* Tema: uygula, hatırla, değiştir */
   function setTheme(t){
     root.setAttribute('data-theme', t);
-    meta.setAttribute('content', t === 'dark' ? '#0F1A22' : '#EEF2F0');
+    meta.setAttribute('content', t === 'dark' ? '#0B1F3A' : '#FFFFFF');
     btn.setAttribute('aria-label', t === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç');
   }
   var saved = null;
