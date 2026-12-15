@@ -3,356 +3,364 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Ömer — mühendislik, proje üretimi, yazılım, gezi ve fotoğrafçılık.">
+<meta name="theme-color" content="#FAFAF7">
 <title>Ömer</title>
 <style>
-  /* 1) Renk ve yazı tipi değişkenleri */
+  /* 1) Tasarım değişkenleri */
   :root{
-    --bg:#FFFFFF; --ink:#E05A00; --muted:#C25000; --line:#C5D2CF; --accent:#E05A00;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --bg:#FAFAF7;
+    --surface:#FFFFFF;
+    --text:#1A1A1A;
+    --muted:#5F6368;
+    --border:#E6E4DF;
+    --accent:#E05A00;
+    --accent-soft:rgba(224,90,0,.10);
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+    --radius:16px;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     color-scheme:light;
   }
   [data-theme="dark"]{
-    --bg:#0B1F3A; --ink:#FF8C1A; --muted:#FFA94D; --line:#2A3C47; --accent:#FF8C1A;
+    --bg:#0E1116;
+    --surface:#161B22;
+    --text:#E8EAED;
+    --muted:#9AA4B2;
+    --border:#2A313C;
+    --accent:#FF8C1A;
+    --accent-soft:rgba(255,140,26,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     color-scheme:dark;
   }
 
-  /* 2) Genel sayfa ayarları */
+  /* 2) Temel ayarlar */
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:80px}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:var(--sans); line-height:1.6;
-    transition:background .35s, color .35s;
+    margin:0; min-height:100vh;
+    background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .3s, color .3s;
     padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
   }
-  main{max-width:34rem; margin:0 auto; padding:0 1.5rem 3rem}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+  .container{max-width:52rem; margin:0 auto; padding:0 1.5rem}
 
-  /* 3) Tema düğmesi */
-  .toggle{
-    position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); right:14px; z-index:90;
-    width:44px; height:44px; border-radius:50%;
-    border:1.5px solid var(--line); background:var(--bg); color:var(--ink);
-    display:grid; place-items:center; cursor:pointer; padding:0;
-    transition:border-color .35s, background .35s;
+  /* 3) Üst gezinme */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s;
   }
-  .toggle:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
-  .toggle svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  header.scrolled{border-bottom-color:var(--border)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .brand{display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:-.01em; text-decoration:none}
+  .brand-mark{
+    width:32px; height:32px; border-radius:10px;
+    background:var(--accent); color:var(--surface);
+    display:grid; place-items:center; font-size:.95rem; font-weight:700;
+  }
+  .nav-links{display:flex; align-items:center; gap:1.5rem}
+  .nav-links a{font-size:.92rem; color:var(--muted); text-decoration:none; transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .toggle{
+    width:40px; height:40px; border-radius:50%;
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    display:grid; place-items:center; cursor:pointer; padding:0;
+    transition:border-color .2s;
+  }
+  .toggle:hover{border-color:var(--accent)}
+  .toggle svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
   .toggle .sun{display:none}
   [data-theme="dark"] .toggle .sun{display:block}
   [data-theme="dark"] .toggle .moon{display:none}
-  .toggle.halay-btn{right:66px}
 
-  /* 3b) Halay katmanı */
-  .halay{
-    position:fixed; inset:0; z-index:80; background:var(--bg);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem;
-    padding:5rem 1.5rem 2rem; text-align:center;
-    opacity:0; visibility:hidden; transition:opacity .4s, visibility .4s;
+  /* 4) Tanıtım (hero) */
+  .hero{padding:5rem 0 4.5rem}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.35rem .8rem; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent);
+    font-size:.82rem; font-weight:600;
   }
-  .halay.open{opacity:1; visibility:visible}
-  .halay h2{margin:0; font-family:var(--serif); font-size:clamp(2rem,10vw,3rem); line-height:1.1}
-  .halay svg{width:100%; max-width:34rem; height:auto; overflow:visible}
-  .halay p{margin:0; color:var(--muted)}
-  .close{
-    margin-top:1rem; min-height:44px; padding:0 1.8rem; border:0; border-radius:22px;
-    background:var(--accent); color:var(--bg); font:inherit; font-weight:600; cursor:pointer;
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+  h1{
+    margin:1.25rem 0 0;
+    font-size:clamp(2.6rem,8vw,4.2rem);
+    font-weight:750; line-height:1.05; letter-spacing:-.03em;
   }
-  .close:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
-
-  /* 4) Karşılama ekranı */
-  .welcome{
-    position:fixed; inset:0; z-index:100; background:var(--bg);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; cursor:pointer;
-    transition:opacity .7s, visibility .7s;
+  .role{margin:.6rem 0 0; font-size:clamp(1.05rem,2.4vw,1.25rem); color:var(--accent); font-weight:600}
+  .lead{margin:1.25rem 0 0; font-size:clamp(1.02rem,2.2vw,1.15rem); color:var(--muted); max-width:38rem}
+  .actions{display:flex; gap:.75rem; flex-wrap:wrap; margin-top:2rem}
+  .btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:0 1.25rem;
+    border-radius:999px; font-weight:600; font-size:.95rem; text-decoration:none;
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    transition:border-color .2s, background-color .2s, transform .2s;
   }
-  .welcome.hide{opacity:0; visibility:hidden; pointer-events:none}
-  .welcome h2{
-    margin:0; font-family:var(--serif); font-weight:700; line-height:1.05;
-    font-size:clamp(2.8rem,15vw,5rem); color:var(--ink);
-    animation:pop .9s cubic-bezier(.2,.9,.3,1.2) both;
+  .btn:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{filter:brightness(1.05)}
+  [data-theme="dark"] .btn.primary{color:#0E1116}
+
+  /* 5) Bölümler */
+  section{padding:0 0 4.5rem}
+  .section-label{
+    font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 .6rem;
   }
-  .welcome h2 span{display:block; color:var(--accent)}
-  .welcome p{margin:1.5rem 0 0; font-size:.9rem; color:var(--muted)}
-  @keyframes pop{from{opacity:0; transform:scale(.85)} to{opacity:1; transform:scale(1)}}
+  h2{margin:0 0 1.5rem; font-size:clamp(1.5rem,3vw,1.9rem); font-weight:650; letter-spacing:-.02em; line-height:1.2}
 
-  /* 5) Konfeti katmanı */
-  #confetti{position:fixed; inset:0; width:100%; height:100%; z-index:200; pointer-events:none}
-
-  /* 6) Tanıtım alanı: vizör çerçevesi */
-  .hero{min-height:68svh; display:flex; flex-direction:column; justify-content:center; padding-top:4.5rem}
-  .frame{
-    position:relative; align-self:flex-start; padding:1.8rem 1.6rem;
-    filter:blur(9px); transform:scale(1.06); opacity:.4;
-    transition:filter 1.3s ease-out, transform 1.3s ease-out, opacity 1.3s ease-out;
+  /* 6) Hakkımda */
+  .about{display:grid; gap:1.5rem; grid-template-columns:1fr}
+  @media (min-width:720px){ .about{grid-template-columns:1.4fr 1fr; gap:3rem} }
+  .about p{margin:0 0 1rem; color:var(--muted)}
+  .about p:last-child{margin-bottom:0}
+  .facts{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:1.5rem; box-shadow:var(--shadow); align-self:start;
   }
-  body.ready .frame{filter:none; transform:none; opacity:1}
-  .frame i{position:absolute; width:24px; height:24px; border:0 solid var(--accent)}
-  .frame i:nth-child(1){top:0; left:0; border-top-width:2.5px; border-left-width:2.5px}
-  .frame i:nth-child(2){top:0; right:0; border-top-width:2.5px; border-right-width:2.5px}
-  .frame i:nth-child(3){bottom:0; left:0; border-bottom-width:2.5px; border-left-width:2.5px}
-  .frame i:nth-child(4){bottom:0; right:0; border-bottom-width:2.5px; border-right-width:2.5px}
-  .hello{margin:0; color:var(--muted); font-size:1rem}
-  h1{margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(3.6rem,20vw,6rem); line-height:1.05; letter-spacing:-.01em}
-  .lead{margin:1.6rem 0 0; font-size:1.15rem; max-width:24rem}
+  .facts dl{margin:0; display:grid; gap:1rem}
+  .facts dt{font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+  .facts dd{margin:.15rem 0 0; font-weight:600}
 
-  /* 7) İlgi alanları listesi */
-  h2.title{margin:3rem 0 .5rem; font-family:var(--serif); font-size:1.5rem}
-  .list{list-style:none; margin:0; padding:0}
-  .list li{display:flex; gap:1rem; padding:1.25rem 0; border-top:1px solid var(--line)}
-  .list li:last-child{border-bottom:1px solid var(--line)}
-  .list svg{flex:none; width:30px; height:30px; margin-top:.15rem; fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
-  .list h3{margin:0 0 .2rem; font-size:1.1rem}
-  .list p{margin:0; color:var(--muted)}
+  /* 7) İlgi alanları kartları */
+  .grid{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:1.5rem; box-shadow:var(--shadow);
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--accent)}
+  .icon{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center; margin-bottom:1.1rem;
+  }
+  .icon svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  .card h3{margin:0 0 .4rem; font-size:1.05rem; font-weight:600}
+  .card p{margin:0; font-size:.95rem; color:var(--muted)}
 
-  /* 8) Alt bilgi */
-  footer{margin-top:2rem; font-size:.85rem; color:var(--muted)}
+  /* 8) Beceriler */
+  .tags{display:flex; flex-wrap:wrap; gap:.6rem}
+  .tag{
+    padding:.45rem .9rem; border-radius:999px;
+    background:var(--surface); border:1px solid var(--border);
+    font-size:.9rem; font-weight:500;
+  }
 
-  /* 9) Hareketi azaltmak isteyenler için */
+  /* 9) İletişim */
+  .contact{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:2.25rem 2rem; box-shadow:var(--shadow); text-align:center;
+  }
+  .contact p{margin:0 auto 1.5rem; color:var(--muted); max-width:30rem}
+
+  /* 10) Alt bilgi */
+  footer{
+    border-top:1px solid var(--border);
+    padding:2rem 0 2.5rem;
+    font-size:.88rem; color:var(--muted);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem;
+  }
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--text)}
+
+  /* 11) Giriş animasyonu */
+  .reveal{opacity:0; transform:translateY(14px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.08s} .d2{animation-delay:.16s} .d3{animation-delay:.24s} .d4{animation-delay:.32s}
+  @keyframes rise{to{opacity:1; transform:none}}
+
+  /* 12) Hareketi azaltmak isteyenler için */
   @media (prefers-reduced-motion:reduce){
-    *{animation:none !important; transition:none !important}
-    .frame{filter:none; transform:none; opacity:1}
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    .reveal{opacity:1; transform:none}
+  }
+
+  /* 13) Mobil */
+  @media (max-width:640px){
+    .nav-links a{display:none}
+    .hero{padding:3.5rem 0 3rem}
+    .contact{padding:1.75rem 1.25rem}
   }
 </style>
 </head>
 <body>
 
-<!-- Karşılama ekranı -->
-<div class="welcome" id="welcome">
-  <h2>Ehlen ve <span>Sehlen</span></h2>
-  <p>Geçmek için dokun</p>
-</div>
-<canvas id="confetti" aria-hidden="true"></canvas>
+<header id="top">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Başa dön">
+      <span class="brand-mark">Ö</span>
+      <span>Ömer</span>
+    </a>
+    <div class="nav-links">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#ilgi-alanlari">İlgi alanları</a>
+      <a href="#iletisim">İletişim</a>
+      <button class="toggle" id="toggle" type="button" aria-label="Koyu temaya geç">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-<!-- Tema düğmesi -->
-<button class="toggle" id="toggle" type="button" aria-label="Koyu temaya geç">
-  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-</button>
+<main class="container">
 
-<!-- Halay düğmesi -->
-<button class="toggle halay-btn" id="halayBtn" type="button" aria-label="Halay çek" aria-expanded="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5.5" r="1.8"/><circle cx="12" cy="5.5" r="1.8"/><circle cx="19" cy="5.5" r="1.8"/><path d="M5 8.5v6M12 8.5v6M19 8.5v6M5 10.5h14M5 14.5l-1.5 5M5 14.5l1.5 5M12 14.5l-1.5 5M12 14.5l1.5 5M19 14.5l-1.5 5M19 14.5l1.5 5"/></svg>
-</button>
-
-<!-- Halay animasyonu -->
-<div class="halay" id="halay" role="dialog" aria-label="Halay animasyonu">
-  <h2>Halay başladı!</h2>
-  <svg id="halaySvg" viewBox="0 60 360 140" role="img" aria-label="El ele halay çeken altı kişi"></svg>
-  <p>Mantık sizi A noktasından B noktasına götürür ama halay her yere!</p>
-  <button class="close" id="halayClose" type="button">Kapat</button>
-</div>
-
-<main>
   <!-- Tanıtım -->
   <section class="hero">
-    <div class="frame">
-      <i></i><i></i><i></i><i></i>
-      <p class="hello">Merhaba, ben</p>
-      <h1>Ömer</h1>
+    <span class="eyebrow reveal">Merhaba, ben</span>
+    <h1 class="reveal d1">Ömer</h1>
+    <p class="role reveal d2">Mühendislik · Proje Üretimi · Yazılım</p>
+    <p class="lead reveal d2">Proje üretir, yeni yerler keşfeder ve gördüklerimi fotoğraflarım.</p>
+    <div class="actions reveal d3">
+      <a class="btn primary" href="#iletisim">İletişime geç</a>
+      <a class="btn" href="#ilgi-alanlari">İlgi alanlarım</a>
     </div>
-    <p class="lead">Proje üretir, yeni yerler keşfeder ve gördüklerimi fotoğraflarım.</p>
+  </section>
+
+  <!-- Hakkımda -->
+  <section id="hakkimda" aria-labelledby="hakkimda-baslik">
+    <p class="section-label">Hakkımda</p>
+    <h2 id="hakkimda-baslik">Fikirden çalışan işe</h2>
+    <div class="about">
+      <div>
+        <p>Aklımdaki fikirleri küçük denemelerle başlatıp, test ederek somut ve çalışan işlere dönüştürmeyi severim. Mühendislik bakışını her projeye taşımaya çalışırım: önce problemi anlamak, sonra en sade ve sağlam çözümü kurmak.</p>
+        <p>İşimin dışında yeni yerler görmek, yolda öğrendiklerimle bakış açımı genişletmek ve gördüklerimi kameramla kaydetmek beni besler.</p>
+      </div>
+      <aside class="facts" aria-label="Kısa bilgiler">
+        <dl>
+          <div><dt>Odak</dt><dd>Mühendislik ve proje geliştirme</dd></div>
+          <div><dt>Yaklaşım</dt><dd>Küçük denemeler, hızlı geri bildirim</dd></div>
+          <div><dt>Konum</dt><dd>Türkiye</dd></div>
+        </dl>
+      </aside>
+    </div>
   </section>
 
   <!-- İlgi alanları -->
-  <section>
-    <h2 class="title">İlgi alanlarım</h2>
-    <ul class="list">
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-        <div>
-          <h3>Proje üretimi</h3>
-          <p>Aklımdaki fikirleri küçük denemelerle başlatıp çalışan işlere dönüştürmeyi severim.</p>
+  <section id="ilgi-alanlari" aria-labelledby="ilgi-baslik">
+    <p class="section-label">İlgi alanları</p>
+    <h2 id="ilgi-baslik">Merak ettiklerim</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
         </div>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
-        <div>
-          <h3>Gezi</h3>
-          <p>Yeni yerler görmek ve yolda öğrendiklerimle bakış açımı genişletmek en sevdiğim dinlenme biçimi.</p>
+        <h3>Proje üretimi</h3>
+        <p>Aklımdaki fikirleri küçük denemelerle başlatıp çalışan işlere dönüştürmeyi severim.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         </div>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        <div>
-          <h3>Fotoğrafçılık</h3>
-          <p>Işığı ve ayrıntıyı yakalayıp bir anın hikâyesini tek karede anlatmaya çalışırım.</p>
+        <h3>Mühendislik</h3>
+        <p>Sistemleri parçalarına ayırıp nasıl çalıştıklarını anlamak ve daha verimli hale getirmek ilgimi çeker.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M14 4l-4 16"/></svg>
         </div>
-      </li>
-    </ul>
+        <h3>Yazılım</h3>
+        <p>Temiz kod, sade arayüzler ve işe yarayan küçük araçlar geliştirmek hem öğretici hem keyifli.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        </div>
+        <h3>Gezi</h3>
+        <p>Yeni yerler görmek ve yolda öğrendiklerimle bakış açımı genişletmek en sevdiğim dinlenme biçimi.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </div>
+        <h3>Fotoğrafçılık</h3>
+        <p>Işığı ve ayrıntıyı yakalayıp bir anın hikâyesini tek karede anlatmaya çalışırım.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><path d="M8 9h7M8 13h5"/></svg>
+        </div>
+        <h3>Okuma</h3>
+        <p>Teknoloji, tasarım ve tarih üzerine kitaplar; okuduklarımı projelerime uyarlamak için sevdiğim bir alışkanlık.</p>
+      </article>
+    </div>
   </section>
 
-  <footer>© 2026 Ömer</footer>
+  <!-- Beceriler -->
+  <section aria-labelledby="beceri-baslik">
+    <p class="section-label">Beceriler</p>
+    <h2 id="beceri-baslik">Araçlar ve alanlar</h2>
+    <div class="tags">
+      <span class="tag">Proje yönetimi</span>
+      <span class="tag">Problem çözme</span>
+      <span class="tag">Prototipleme</span>
+      <span class="tag">Veri analizi</span>
+      <span class="tag">Web geliştirme</span>
+      <span class="tag">Fotoğraf düzenleme</span>
+      <span class="tag">Yabancı dil</span>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" aria-labelledby="iletisim-baslik">
+    <p class="section-label">İletişim</p>
+    <div class="contact">
+      <h2 id="iletisim-baslik">Birlikte bir şeyler üretelim</h2>
+      <p>Proje fikirleri, işbirlikleri ya da sadece sohbet için her zaman açığım.</p>
+      <a class="btn primary" href="mailto:ornek@eposta.com">E-posta gönder</a>
+    </div>
+  </section>
+
 </main>
+
+<div class="container">
+  <footer>
+    <span>© 2026 Ömer</span>
+    <a href="#top">Yukarı çık ↑</a>
+  </footer>
+</div>
 
 <script>
 (function(){
   var root = document.documentElement;
   var btn = document.getElementById('toggle');
   var meta = document.querySelector('meta[name="theme-color"]');
+  var header = document.getElementById('top');
   var KEY = 'omer-tema';
 
   /* Tema: uygula, hatırla, değiştir */
   function setTheme(t){
     root.setAttribute('data-theme', t);
-    meta.setAttribute('content', t === 'dark' ? '#0B1F3A' : '#FFFFFF');
+    meta.setAttribute('content', t === 'dark' ? '#0E1116' : '#FAFAF7');
     btn.setAttribute('aria-label', t === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç');
   }
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch(e) {}
   setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
   btn.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(next);
     try { localStorage.setItem(KEY, next); } catch(e) {}
   });
 
-  /* Karşılama ekranını kapat */
-  var welcome = document.getElementById('welcome');
-  var closed = false;
-  function closeWelcome(){
-    if (closed) return;
-    closed = true;
-    welcome.classList.add('hide');
-    document.body.classList.add('ready');
-    setTimeout(function(){ welcome.remove(); }, 800);
+  /* Kaydırınca üst çizgiyi göster */
+  function onScroll(){
+    header.classList.toggle('scrolled', window.scrollY > 8);
   }
-  welcome.addEventListener('click', closeWelcome);
-  setTimeout(closeWelcome, 4200);
-
-  /* Halay animasyonu */
-  var halayBtn = document.getElementById('halayBtn');
-  var halay = document.getElementById('halay');
-  var halayClose = document.getElementById('halayClose');
-  var svg = document.getElementById('halaySvg');
-  var NS = 'http://www.w3.org/2000/svg';
-  var built = false;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function el(name, attrs, parent){
-    var e = document.createElementNS(NS, name);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    parent.appendChild(e);
-    return e;
-  }
-  function anim(parent, type, values, dur){
-    el('animateTransform', {
-      attributeName:'transform', type:type, values:values, dur:dur, repeatCount:'indefinite',
-      calcMode:'spline', keyTimes:'0;.5;1', keySplines:'.4 0 .6 1;.4 0 .6 1'
-    }, parent);
-  }
-
-  function buildHalay(){
-    var colors = ['#E4572E','#2A9DB8','#F2B134','#7BC47F','#8E6BBF','#E4572E'];
-    var gap = 50, n = colors.length;
-    el('line', {x1:10, y1:184, x2:350, y2:184, stroke:'var(--line)', 'stroke-width':3, 'stroke-linecap':'round'}, svg);
-    var chain = el('g', {}, svg);
-    anim(chain, 'translate', '-6 0;6 0;-6 0', '1.4s');
-
-    for (var i = 0; i < n; i++){
-      var c = colors[i];
-      var spot = el('g', {transform:'translate(' + (56 + i * gap) + ' 172)'}, chain);
-      var bob = el('g', {fill:'none', stroke:c, 'stroke-width':6, 'stroke-linecap':'round'}, spot);
-      anim(bob, 'translate', '0 0;0 -8;0 0', '0.7s');
-
-      for (var s = 0; s < 2; s++){
-        var hip = el('g', {transform:'translate(0 -22)'}, bob);
-        var leg = el('g', {}, hip);
-        anim(leg, 'rotate', s ? '22 0 0;-22 0 0;22 0 0' : '-22 0 0;22 0 0;-22 0 0', '0.7s');
-        el('line', {x1:0, y1:0, x2:0, y2:30}, leg);
-      }
-      el('line', {x1:0, y1:-52, x2:0, y2:-22, 'stroke-width':8}, bob);
-      el('circle', {cx:0, cy:-64, r:10, fill:c, stroke:'none'}, bob);
-
-      if (i < n - 1){
-        el('path', {d:'M0 -46 Q' + (gap / 2) + ' -30 ' + gap + ' -46', 'stroke-width':5}, bob);
-      }
-      if (i === 0){
-        el('path', {d:'M0 -46 L-20 -78', 'stroke-width':5}, bob);
-        var hand = el('g', {transform:'translate(-20 -78)'}, bob);
-        var cloth = el('g', {}, hand);
-        anim(cloth, 'rotate', '-30 0 0;30 0 0;-30 0 0', '0.5s');
-        el('path', {d:'M0 0 L-12 -14 L-26 -6 L-14 6 Z', fill:'#E4572E', stroke:'none'}, cloth);
-      }
-      if (i === n - 1){
-        el('path', {d:'M0 -46 L20 -76', 'stroke-width':5}, bob);
-      }
-    }
-  }
-
-  function openHalay(){
-    if (!built){ buildHalay(); built = true; }
-    if (calm) svg.pauseAnimations(); else svg.unpauseAnimations();
-    halay.classList.add('open');
-    halayBtn.setAttribute('aria-expanded', 'true');
-    halayClose.focus();
-  }
-  function closeHalay(){
-    halay.classList.remove('open');
-    halayBtn.setAttribute('aria-expanded', 'false');
-    svg.pauseAnimations();
-    halayBtn.focus();
-  }
-  halayBtn.addEventListener('click', function(){
-    if (halay.classList.contains('open')) closeHalay(); else openHalay();
-  });
-  halayClose.addEventListener('click', closeHalay);
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && halay.classList.contains('open')) closeHalay();
-  });
-
-  /* Konfeti */
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  var cv = document.getElementById('confetti');
-  var cx = cv.getContext('2d');
-  var W, H, parts = [], start = performance.now();
-  var colors = ['#F2B134','#2A9DB8','#E4572E','#8ED1E6','#F4F1DE','#7BC47F'];
-
-  function resize(){
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function burst(x, y, n){
-    for (var i = 0; i < n; i++){
-      parts.push({
-        x: x, y: y,
-        vx: (Math.random() - .5) * 15,
-        vy: -(Math.random() * 14 + 6),
-        w: Math.random() * 6 + 5, h: Math.random() * 4 + 3,
-        r: Math.random() * 6.28, vr: (Math.random() - .5) * .4,
-        c: colors[(Math.random() * colors.length) | 0]
-      });
-    }
-  }
-  burst(W * .5, H * .7, 120);
-  setTimeout(function(){ burst(W * .2, H * .8, 70); burst(W * .8, H * .8, 70); }, 600);
-
-  function frame(now){
-    var t = now - start;
-    cx.clearRect(0, 0, W, H);
-    for (var i = 0; i < parts.length; i++){
-      var p = parts[i];
-      p.vy += .26; p.vx *= .99; p.vy *= .99;
-      p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      cx.globalAlpha = t > 4200 ? Math.max(0, 1 - (t - 4200) / 800) : 1;
-      cx.save();
-      cx.translate(p.x, p.y); cx.rotate(p.r);
-      cx.fillStyle = p.c;
-      cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      cx.restore();
-    }
-    if (t < 5000) requestAnimationFrame(frame);
-    else cx.clearRect(0, 0, W, H);
-  }
-  requestAnimationFrame(frame);
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
 })();
 </script>
 </body>
